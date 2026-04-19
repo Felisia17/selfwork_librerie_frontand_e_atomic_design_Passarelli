@@ -13,7 +13,7 @@ const router = createBrowserRouter([
         element: <Layout />,
         children: [
             {
-                path:'/',
+                path: '/',
                 element: <Homepage />
             },
             {
@@ -27,12 +27,12 @@ const router = createBrowserRouter([
                 loader: getSinglePostLoader
             },
             {
-                path: '/login',
-                element: <Login/>,
+                path: 'login',
+                element: <Login />,
             },
-              {
-                path: '/register',
-                element: <Register/>,
+            {
+                path: 'register',
+                element: <Register />,
             }
         ]
     }

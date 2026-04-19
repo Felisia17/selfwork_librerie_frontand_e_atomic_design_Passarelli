@@ -1,25 +1,52 @@
+import { useContext, useState } from "react";
+import { UserContext } from "../components/content/UserContext";
+import { useNavigate } from "react-router";
+
 export default function Register(){
-    return(
-        <>
-            <h1>Registrati</h1>
 
-            <form>
-                <div>
-                    <label>Nome</label>
-                    <input type="text" placeholder="inserisci il tuo nome"/>
-                </div>
-                  <div>
-                    <label>Email</label>
-                    <input type="email" placeholder="inserisci la tua email"/>
-                </div>
-                  <div>
-                    <label>Password</label>
-                    <input type="password" placeholder="inserisci la tua password"/>
-                </div>
+    const {register} = useContext(UserContext);
+    
+    const [userName, setUserName] = useState();
+    const [userEmail, setUserEmail] = useState();
+    
 
-                <button type="button">Registrati</button>
-                
-            </form>
-        </>
-    )
+    const handleChange = (e)=>{
+        if(e.target.id === 'name'){
+            setUserName(e.target.value);
+        
+        }else if(e.target.id === 'email'){
+            setUserEmail(e.target.value);
+        }
+    }
+//per non far ricariare la pagina
+    const handleSubmit = (e)=>{
+        e.preventDefault();
+        if(userName, userEmail){
+            register({name: userName, email:userEmail});
+        }
+        
+    }
+    return (
+    <main id="form_section">
+        <form id="custom_form" onSubmit={handleSubmit}>
+            <input
+                type="text"
+                placeholder="Inserisci il tuo nome"
+                id="name"
+                onChange={handleChange}
+            />
+
+            <input
+                type="email"
+                placeholder="Inserisci la tua email"
+                id="email"
+                onChange={handleChange}
+            />
+
+            <button type="submit" id="form_btn">
+                Registrati
+            </button>
+        </form>
+    </main>
+);
 }

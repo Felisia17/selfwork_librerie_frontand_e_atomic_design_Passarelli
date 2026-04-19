@@ -1,23 +1,49 @@
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { UserContext } from "./content/UserContext";
 
-export default function Navbar(){
-    return(
+export default function Navbar() {
+
+    const { user, register } = useContext(UserContext);
+
+    const logout = () => {
+        register(null);
+    };
+
+    return (
         <nav className="nav">
             <ul>
                 <li>
-                    <Link className="link1" to={'/'}>Homepage</Link>
+                    <Link to="/">Homepage</Link>
                 </li>
 
-                <li>
-                    <Link className="link3" to={'/info'}>Info</Link>
-                </li>
-                 <li>
-                    <Link  to={'/login'}>Login</Link>
-                </li>
-                 <li>
-                    <Link  to={'/register'}>Register</Link>
-                </li>
+                {(!user && (
+                    <>
+                        <li>
+                            <Link to="/login">Login</Link>
+                        </li>
+                        <li>
+                            <Link to="/register">Register</Link>
+                        </li>
+                    </>
+                )) || (
+                    <>
+                        <li>
+                            <Link to="/info">Info</Link> 
+                        </li>
+
+                        <li>
+                            <p>{user.name}</p>
+                        </li>
+
+                        <li>
+                            <button onClick={logout}>
+                                Logout
+                            </button>
+                        </li>
+                    </>
+                )}
             </ul>
         </nav>
-    )
+    );
 }

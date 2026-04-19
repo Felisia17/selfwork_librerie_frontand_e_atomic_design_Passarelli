@@ -78,3 +78,22 @@ ul {
     font-weight: 300;
     font-size: x-large;
 }
+
+ #custom_form{
+   margin-top: 200px; 
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#btn_logout {
+    
+  padding: 10px 16px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s ease;
+}
