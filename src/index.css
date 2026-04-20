@@ -113,3 +113,16 @@ ul {
   font-size: 14px;
   transition: background-color 0.2s ease;
 }
+
+.login{
+    margin-top: 100px;
+    justify-content: center;
+    display: flex;
+
+}
+
+.block_form{
+    border: 1px solid white;
+    margin: 10px;
+
+}
