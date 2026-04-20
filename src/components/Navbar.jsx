@@ -14,39 +14,71 @@ export default function Navbar() {
     const [scrolled, scrollY] = useScroll();
 
     return (
-        <nav ref={scrolled} className={scrollY > 0 ? 'nav_js' : 'nav'}>
-            <ul>
-                <li>
-                    <Link to="/">Homepage</Link>
-                </li>
 
-                {(!user && (
-                    <>
-                        <li>
-                            <Link to="/login">Login</Link>
-                        </li>
-                        <li>
-                            <Link to="/register">Register</Link>
-                        </li>
-                    </>
-                )) || (
-                    <>
-                        <li>
-                            <Link to="/info">Info</Link> 
-                        </li>
+        <>
+       <div className="navbar bg-base-100 shadow-sm md:bg-amber-300 bg-blue-600 h-[70px]" ref={scrolled} className={scrollY > 0 ? 'nav_js' : 'nav'}>
+  <div className="flex-1">
+    <a className="btn btn-ghost text-xl">Homepage</a>
+  </div>
 
-                        <li>
-                            <p>{user.name}</p>
-                        </li>
+  <div className="flex-none">
+    <ul className="menu menu-horizontal px-1 items-center">
+    
 
-                        <li>
-                            <button onClick={logout}>
-                                Logout
-                            </button>
-                        </li>
-                    </>
-                )}
-            </ul>
-        </nav>
+      {(!user && (
+        <>
+          <li className="mx-2 hover:text-orange-500"><Link to="/login">Login</Link></li>
+          <li className="mx-2 hover:text-orange-500"><Link to="/register">Register</Link></li>
+        </>
+      
+
+      )) || (
+        <>
+          <li className="mx-2 hover:text-orange-500"><Link to="/info">Info</Link></li>
+          <li className="mx-2"><p>{user.name}</p></li>
+          <li className="mx-2"><button onClick={logout}>Logout</button></li>
+        </>
+      )}
+    </ul>
+  </div>
+</div>
+        {/* // <nav ref={scrolled} className={scrollY > 0 ? 'nav_js' : 'nav'} className="md:bg-amber-300 bg-blue-600 h-[70px]">
+        //     <ul className="flex justify-center h-full items-center">
+        //         <li className="mx-10 hover:text-orange-500">
+        //             <Link to="/">Homepage</Link>
+        //         </li>
+
+        //         {(!user && (
+        //             <>
+        //                 <li className="mx-10  hover:text-orange-500">
+        //                     <Link to="/login">Login</Link>
+        //                 </li>
+        //                 <li className="mx-10  hover:text-orange-500">
+        //                     <Link to="/register">Register</Link>
+        //                 </li>
+        //             </>
+        //         )) || (
+        //             <>
+        //                 <li className="mx-10  hover:text-orange-500">
+        //                     <Link to="/info">Info</Link> 
+        //                 </li>
+
+        //                 <li>
+        //                     <p>{user.name}</p>
+        //                 </li>
+
+        //                 <li>
+        //                     <button onClick={logout}>
+        //                         Logout
+        //                     </button>
+        //                 </li>
+        //             </>
+        //         )}
+        //     </ul>
+        // </nav> */}
+    
+
+   
+        </>
     );
 }
