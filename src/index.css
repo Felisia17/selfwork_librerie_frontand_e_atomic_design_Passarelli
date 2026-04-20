@@ -23,7 +23,7 @@
 }
 
 .nav {
-    height: 50px;
+    height: 70px;
     width: 100%;
     background-color: rgb(27, 247, 134);
     border: 5px solid rgb(18, 220, 238);
@@ -32,10 +32,22 @@
 
 }
 
+.nav_js{
+    height: 50px;
+    width: 100%;
+    background-color: rgb(115, 27, 247);
+    border: 5px solid rgb(18, 220, 238);
+    top: 0;
+    position: fixed;
+    border: 2px solid rgb(206, 29, 29);
+}
+
 body{
     margin: 0;
-    
+    min-height: 200vh;
 }
+    
+
 
 .link1{
     color: rgb(18, 18, 216);

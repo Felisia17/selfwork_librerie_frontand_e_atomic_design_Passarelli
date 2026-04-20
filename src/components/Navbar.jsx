@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import { UserContext } from "./content/UserContext";
+import useScroll from "../hooks/useScroll";
 
 export default function Navbar() {
 
@@ -10,8 +11,10 @@ export default function Navbar() {
         register(null);
     };
 
+    const [scrolled, scrollY] = useScroll();
+
     return (
-        <nav className="nav">
+        <nav ref={scrolled} className={scrollY > 0 ? 'nav_js' : 'nav'}>
             <ul>
                 <li>
                     <Link to="/">Homepage</Link>
