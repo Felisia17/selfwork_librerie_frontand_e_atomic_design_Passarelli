@@ -14,7 +14,13 @@ export default function Login(){
                     <input className="block_form" 
                     type="email" 
                     placeholder="Inserisci la tua email"
-                        {...register("email", {required:true})}
+                        {...register("email", {required:true,  maxLength: {
+                                value: 50,
+                                message: "Massimo 50 caratteri"
+                            }
+                        
+                        
+                        })}
                     />
                 </div>
 
@@ -23,7 +29,11 @@ export default function Login(){
                     <input className="block_form" 
                     type="password" 
                     placeholder="Inserisci la tua password"
-                        {...register("password", {required:true})}
+                        {...register("password", {required:true,  maxLength: {
+                                value: 50,
+                                message: "Massimo 50 caratteri"
+                            }
+                        })}
                     />
                 </div>
 

@@ -42,40 +42,6 @@ export default function Navbar() {
     </ul>
   </div>
 </div>
-        {/* // <nav ref={scrolled} className={scrollY > 0 ? 'nav_js' : 'nav'} className="md:bg-amber-300 bg-blue-600 h-[70px]">
-        //     <ul className="flex justify-center h-full items-center">
-        //         <li className="mx-10 hover:text-orange-500">
-        //             <Link to="/">Homepage</Link>
-        //         </li>
-
-        //         {(!user && (
-        //             <>
-        //                 <li className="mx-10  hover:text-orange-500">
-        //                     <Link to="/login">Login</Link>
-        //                 </li>
-        //                 <li className="mx-10  hover:text-orange-500">
-        //                     <Link to="/register">Register</Link>
-        //                 </li>
-        //             </>
-        //         )) || (
-        //             <>
-        //                 <li className="mx-10  hover:text-orange-500">
-        //                     <Link to="/info">Info</Link> 
-        //                 </li>
-
-        //                 <li>
-        //                     <p>{user.name}</p>
-        //                 </li>
-
-        //                 <li>
-        //                     <button onClick={logout}>
-        //                         Logout
-        //                     </button>
-        //                 </li>
-        //             </>
-        //         )}
-        //     </ul>
-        // </nav> */}
     
 
    
