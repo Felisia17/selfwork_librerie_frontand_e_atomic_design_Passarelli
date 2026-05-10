@@ -2,7 +2,7 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-.titleClass {
+/* .titleClass {
     color: rgb(102, 2, 196);
     font-weight: 800;
     font-family: monospace;
@@ -125,4 +125,4 @@ ul {
     border: 1px solid white;
     margin: 10px;
 
-}
+} */

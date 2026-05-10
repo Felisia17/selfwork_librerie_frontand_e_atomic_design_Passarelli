@@ -13,38 +13,43 @@ export default function Navbar() {
 
     const [scrolled, scrollY] = useScroll();
 
-    return (
+return (
+<>
+<div className="navbar bg-base-200 shadow-md h-[70px]">
 
-        <>
-       <div className="navbar bg-base-100 shadow-sm md:bg-amber-300 bg-blue-600 h-[70px]">
   <div className="flex-1">
-    <a className="btn btn-ghost text-xl">Homepage</a>
+    <a className="btn btn-ghost text-xl text-primary">Homepage</a>
   </div>
 
   <div className="flex-none">
+
     <ul className="menu menu-horizontal px-1 items-center">
-      <li className="mx-2 hover:text-orange-500"><Link to="/">Homepage</Link></li>
+
+      <li className="mx-2"><Link to="/">Homepage</Link></li>
 
       {!user && (
         <>
-          <li className="mx-2 hover:text-orange-500"><Link to="/login">Login</Link></li>
-          <li className="mx-2 hover:text-orange-500"><Link to="/register">Register</Link></li>
+          <li className="mx-2"><Link to="/login">Login</Link></li>
+          <li className="mx-2"><Link to="/register">Register</Link></li>
         </>
       )}
 
       {user && (
         <>
-          <li className="mx-2 hover:text-orange-500"><Link to="/info">Info</Link></li>
-          <li className="mx-2"><p>{user.name}</p></li>
-          <li className="mx-2"><button onClick={logout}>Logout</button></li>
+          <li className="mx-2"><Link to="/info">Info</Link></li>
+          <li className="mx-2 text-secondary font-semibold"><p>{user.username}</p></li>
+          <li className="mx-2">
+            <button className="btn btn-sm btn-error" onClick={logout}>Logout</button>
+          </li>
         </>
       )}
-    </ul>
-  </div>
-</div>
-    
 
-   
-        </>
-    );
+    </ul>
+
+  </div>
+
+</div>
+</>
+);
+
 }
